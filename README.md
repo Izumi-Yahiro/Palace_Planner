@@ -64,3 +64,131 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+# Palace Planner
+
+A full-stack application for managing palace bookings and events.
+
+## Project Structure
+
+- **Backend**: Laravel API (PHP)
+- **Frontend**: React with Vite (JavaScript/JSX)
+
+## Prerequisites
+
+- PHP 8.1 or higher
+- Composer
+- Node.js 18 or higher
+- npm or yarn
+
+## Installation
+
+### Backend Setup
+
+1. Install PHP dependencies:
+```bash
+composer install
+```
+
+2. Copy environment file:
+```bash
+cp .env.example .env
+```
+
+3. Generate application key:
+```bash
+php artisan key:generate
+```
+
+4. Configure your database in `.env` file
+
+5. Run migrations:
+```bash
+php artisan migrate
+```
+
+6. Seed the database:
+```bash
+php artisan db:seed
+```
+
+### Frontend Setup
+
+1. Navigate to the frontend directory:
+```bash
+cd Frontend
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+## Running the Application
+
+### Option 1: Run Both Servers Together (Recommended)
+
+From the frontend directory (`Frontend`):
+```bash
+npm run dev:start
+```
+
+This will start both:
+- Laravel backend on `http://localhost:8000`
+- React frontend on `http://localhost:5174`
+
+### Option 2: Run Servers Separately
+
+**Backend (from project root):**
+```bash
+php artisan serve --host=localhost --port=8000
+```
+
+**Frontend (from Frontend directory):**
+```bash
+npm run dev
+```
+
+## Accessing the Application
+
+- **Frontend**: http://localhost:5174
+- **Backend API**: http://localhost:8000/api
+
+## Default Test Users
+
+The application comes with seeded test data including:
+
+**Admin User:**
+- Email: admin@example.com
+- Password: password
+- Role: admin
+
+**Regular User:**
+- Email: user@example.com
+- Password: password
+- Role: user
+
+## API Endpoints
+
+The frontend is configured to proxy API requests to the backend automatically. All API calls from the frontend will be routed through the proxy to `http://localhost:8000/api`.
+
+## Troubleshooting
+
+### If the frontend can't connect to the backend:
+
+1. Make sure both servers are running
+2. Check that the Laravel server is on port 8000
+3. Check that the React server is on port 5174
+4. Verify the proxy configuration in `Frontend/vite.config.js`
+
+### If you get authentication errors:
+
+1. Make sure you're logged in with a valid user
+2. Check that the token is being stored in localStorage
+3. Verify the API routes are properly protected
+
+### If you get CORS errors:
+
+The application is configured to handle CORS properly. If you still get errors, check:
+1. The CORS configuration in `config/cors.php`
+2. The proxy settings in `Frontend/vite.config.js`
